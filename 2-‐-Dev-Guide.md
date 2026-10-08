@@ -45,6 +45,14 @@ Code formatting:
 - Java formatting is enforced with Spotless (Eclipse JDT formatter, settings in `config/spotless-eclipse-formatter.properties`). `spotlessCheck` runs with `build`, `testTradeShuffler` and `releaseTradeShuffler` and fails on unformatted code; `./gradlew spotlessApply` fixes it.
 - All text files use LF line endings, only `*.bat` uses CRLF (`.gitattributes`, `.editorconfig`).
 
+### Game tests
+
+- `./gradlew gameTestTradeShuffler` starts a Fabric and then a NeoForge game test server and runs the server-side tests: zombie conversion keeps the trade plan and the traded flag, level-up unlocks exactly the planned trades, a profession change discards the plan, plan and flag survive saving, a shuffle request rerolls until the first trade, and rapid shuffles at a cartographer roll the plan (with its exploration maps) only once shuffling pauses. A failing test ends the task with an error.
+- The test functions live once in `shared/src/gametest/java`; `fabric/src/gametest` (`@GameTest` methods, entrypoint `fabric-gametest`) and `neoforge/src/gametest` (`RegisterGameTestsEvent`, own empty structure) only register them. These source sets never end up in a mod jar, and `build` does not run them.
+- The test servers install the TurtleLib loader jar, so the task needs the hrobasti-mods workspace; in a lone clone it stops with a hint.
+- Test villagers run with `NoAI`: without a registered job site POI, their brain would reset the profession at once.
+- Run directories: `fabric/build/run/gameTest` and `neoforge/build/run/gameTest`.
+
 To develop TradeShuffler and TurtleLib together, clone TurtleLib next to this repository (`../turtle-lib-mod`) and add `-PuseLocalTurtleLib=true`. The build then uses the local TurtleLib sources instead of the release jar. Inside the hrobasti-mods workspace this is the default.
 
 ### Development runs
