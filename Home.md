@@ -2,8 +2,6 @@
 
 Welcome! This wiki contains the public documentation for TradeShuffler.
 
-TradeShuffler is currently in development towards version 1.0.0.
-
 Choose your path:
 
 - **User Guide** → what TradeShuffler does, installation (client and server), configuration, update check & privacy, troubleshooting.

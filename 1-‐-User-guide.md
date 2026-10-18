@@ -2,8 +2,6 @@
 
 This guide is for **players and server admins** using TradeShuffler.
 
-TradeShuffler is in development towards version 1.0.0.
-
 ## 1. What TradeShuffler is
 
 TradeShuffler improves the villager trading screen:
@@ -91,7 +89,7 @@ When the game starts, TradeShuffler checks once in the background whether a newe
 - Modrinth's handling of request data: [Modrinth privacy policy](https://modrinth.com/legal/privacy).
 - With Mod Menu installed (Fabric), Mod Menu additionally checks your installed mods on Modrinth; that check is configured in Mod Menu's own settings.
 
-Update project IDs are maintained in `update-sources.properties`; they stay empty, and no request is made, until TradeShuffler is published.
+Update project IDs are maintained in `update-sources.properties`.
 
 ## 7. Troubleshooting
 
