@@ -160,9 +160,9 @@ Payloads are vanilla `CustomPacketPayload` records with `StreamCodec`s in `share
 
 ## 6. Assets and licensing
 
-TradeShuffler is licensed under MIT. All bundled assets (textures, locale files) must be original work of this project or MIT-compatible with a matching entry in `THIRD_PARTY_NOTICES.md`.
+TradeShuffler is licensed under MIT. The jars bundle no third-party code or assets; `THIRD_PARTY_NOTICES.md` records that, the platform and test dependencies ("Not shipped") and the Minecraft depictions ("Trademarks"). A bundled third-party component would need a permissive license, a table row in the notices and its license text under `src/main/resources/licenses/`; the workspace check command verifies this.
 
-- The mod icon (256×256) lives once in `common/src/main/resources/assets/tradeshuffler/icon.png` and is referenced as `icon` in `fabric.mod.json` and `iconFile` in `neoforge.mods.toml`. It shows a Minecraft villager (Mojang), noted in `THIRD_PARTY_NOTICES.md`.
+- The mod icon (256×256) lives once in `common/src/main/resources/assets/tradeshuffler/icon.png` and is referenced as `icon` in `fabric.mod.json` and `iconFile` in `neoforge.mods.toml`. It shows a Minecraft villager (Mojang), recorded under "Trademarks" in `THIRD_PARTY_NOTICES.md` as not covered by the MIT license.
 - Button textures live in `shared/src/main/resources/assets/tradeshuffler/textures/gui/sprites/` (`shuffle.png`, `shuffle_disabled.png`, 18×18 with the symbol centered for a 20×20 button).
 
 ## 7. Update source metadata pipeline
