@@ -43,6 +43,7 @@ Other tasks:
 Code formatting:
 
 - Java formatting is enforced with Spotless (Eclipse JDT formatter, settings in `config/spotless-eclipse-formatter.properties`). `spotlessCheck` runs with `build`, `testTradeShuffler` and `releaseTradeShuffler` and fails on unformatted code; `./gradlew spotlessApply` fixes it.
+- Null safety is checked with JSpecify: every package is `@NullMarked` (`package-info.java`), and values that may be null are marked `@Nullable`. `nullCheck` runs the Eclipse compiler with the rules in `config/jdt_null_analysis.prefs` (the same ones VS Code uses) on every source set; it runs with `check`, `build` and `testTradeShuffler` and fails on any null warning.
 - All text files use LF line endings, only `*.bat` uses CRLF (`.gitattributes`, `.editorconfig`).
 
 ### Game tests
